@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3fc3a0279365e8ef4d466d424aabc4826e4f505cd239c1631831166aef487754",
-      "source": {
-        "revision": "4fb4daf1a52e4b3ce5a4b768078e2dfad744eb9f",
-        "path": "README.md",
-        "sha256": "1a3f0771acb3549995f13690dae720f706e4ceea6cd149a4b049d3e717612864",
-        "authors": [
-          "Robert Israel"
-        ],
-        "locator": "Robert Israel, OEIS A378288, revision twenty-four, lines five through eight, second clause of the conjecture on line eight, infinitely many rows containing a given value.",
-        "prior_credit": "In November 2024 Robert Israel conjectured in OEIS A378288 that each positive exponent not divisible by four occurs in infinitely many rows."
-      },
       "reading": {
         "en": {
           "statement": "For $t\\ge1$ let $M_t=2^t-1$ and let $d_t$ count its decimal digits. For positive integers $k,j$ put $C(k,j)=M_k\\,10^{d_j}+M_j$. Neither $M_k$ nor $M_j$ needs to be prime.\n\nFor every fixed positive integer $j$ with $4\\nmid j$, are there infinitely many positive integers $k$ for which $C(k,j)$ is prime?",
@@ -35,7 +23,43 @@
           "title": "固定右侧梅森数的素数拼接",
           "value": "右侧指数是四的倍数时，拼接结果以五结尾。其余每个正指数，包括除以四余二的指数，是否都能搭配任意大的左侧指数拼出素数？"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "One and two are both eligible right exponents. Exactly the multiples of four are excluded among positive right exponents. The variable exponent exceeds a nonnegative bound.",
+        "correspondence": {
+          "conclusion": "Each allowed fixed positive right exponent admits unbounded positive left exponents giving primes.",
+          "correspondence": "The fixed quantity is a right exponent. Its appearance in a row is primality for that row index. Row indices form an infinite set precisely when they exceed every prescribed natural bound.",
+          "definitions": "Both exponents are positive natural numbers. The bound is a natural number including zero. The natural number subtraction is exact for these powers of two. The length counts the digits of the positive right block in base ten.",
+          "hypotheses": "For each positive integer $t$ put $M_t=2^t-1$. Write $M_j$ immediately after $M_k$ in decimal without leading zeros. The exponents $k,j$ are positive integers. Neither block is required to be prime.",
+          "reviewer": "site-review-7qwT5OGMz49cmYZqXKZgF69YtDveA9C2fGXXU6Ji06g",
+          "scope": "One and two are both eligible right exponents. Exactly the multiples of four are excluded among positive right exponents. The variable exponent exceeds a nonnegative bound.",
+          "source_statement": "For $t\\ge1$ let $M_t=2^t-1$ and let $d_t$ count its decimal digits. For positive integers $k,j$ put $C(k,j)=M_k\\,10^{d_j}+M_j$. Neither $M_k$ nor $M_j$ needs to be prime.\n\nFor every fixed positive integer $j$ with $4\\nmid j$, are there infinitely many positive integers $k$ for which $C(k,j)$ is prime?"
+        },
+        "dependencies": "Natural number arithmetic, decimal digits, order and primality.",
+        "domains": "Both exponents are positive natural numbers. The bound is a natural number including zero. The natural number subtraction is exact for these powers of two. The length counts the digits of the positive right block in base ten.",
+        "evidence": {
+          "audit_sha256": "296d4b30b98fd88d267ddd06ba323a7b7381be3d480d7458af96ef60da834567",
+          "owner_pull_request": 1,
+          "proposal_sha256": "55b2e58cf3f98b95139e55be461a0010a8101fa5cc60d43cf639bc055fc01b9c"
+        },
+        "nonvacuity": "The left exponent three and right exponent ten give the prime 71023. Both exponents are positive and four does not divide ten.",
+        "preparer": "site-publication-4fb4daf1a52e4b3ce5a4b768078e2dfad744eb9f",
+        "reviewer": "site-review-7qwT5OGMz49cmYZqXKZgF69YtDveA9C2fGXXU6Ji06g",
+        "source_sha256": "1a3f0771acb3549995f13690dae720f706e4ceea6cd149a4b049d3e717612864",
+        "target_digest": "3fc3a0279365e8ef4d466d424aabc4826e4f505cd239c1631831166aef487754"
+      },
+      "source": {
+        "authors": [
+          "Robert Israel"
+        ],
+        "locator": "Robert Israel, OEIS A378288, revision twenty-four, lines five through eight, second clause of the conjecture on line eight, infinitely many rows containing a given value.",
+        "path": "README.md",
+        "prior_credit": "In November 2024 Robert Israel conjectured in OEIS A378288 that each positive exponent not divisible by four occurs in infinitely many rows.",
+        "revision": "4fb4daf1a52e4b3ce5a4b768078e2dfad744eb9f",
+        "sha256": "1a3f0771acb3549995f13690dae720f706e4ceea6cd149a4b049d3e717612864"
+      },
+      "state": "ready",
+      "target_digest": "3fc3a0279365e8ef4d466d424aabc4826e4f505cd239c1631831166aef487754"
     }
   }
 }
