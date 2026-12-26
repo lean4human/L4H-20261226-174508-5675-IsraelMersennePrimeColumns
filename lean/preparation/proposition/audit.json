@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At j equal to one the block is one and has a single decimal digit.",
+      "clause": "right",
+      "conclusion": "The right block supplies both the suffix and the number of decimal places.",
+      "definitions": "The right block is the natural number two raised to j, minus one.",
+      "dependencies": "Natural powers and subtraction define the block, without any primality premise.",
+      "hypotheses": "Since j is positive, subtraction is exact and the block is nonzero.",
+      "nonvacuity": "At j equal to ten the right block is 1023 and contributes four digits.",
+      "quantifiers": "The right exponent j is positive, whether fixed first or chosen after a bound.",
+      "scope_and_credit": "Israel uses this block in the row rule on line five of A378288.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k equal to one the left block is one, allowed by the row definition.",
+      "clause": "left",
+      "conclusion": "This block is shifted by the number of digits in the right block.",
+      "definitions": "The left block is the natural number two raised to k, minus one.",
+      "dependencies": "Natural powers and subtraction suffice for the left block definition.",
+      "hypotheses": "The domain excludes k equal to zero and the left block is then positive.",
+      "nonvacuity": "At k equal to three the left block is seven and can prefix 1023.",
+      "quantifiers": "The left exponent k is positive on the source domain in either clause.",
+      "scope_and_credit": "Israel makes this the first block in the row rule on line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right block one causes a shift of one digit, even when the left block is also one.",
+      "clause": "join",
+      "conclusion": "The numeral consists of the left block immediately followed by the right block.",
+      "definitions": "Multiply the left block by ten raised to the digit count of the right block, then add the latter.",
+      "dependencies": "Nat.digits at base ten counts the places of a positive natural number.",
+      "hypotheses": "Each power difference is positive and the decimal representations use no leading zeros.",
+      "nonvacuity": "When the blocks are seven and 1023, this definition yields 71023.",
+      "quantifiers": "Both indices range over positive naturals in the source row predicate.",
+      "scope_and_credit": "The ordered concatenation is specified in Israel’s line five, with the same operation in the fixed pyaf definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest possible blocks are one and one, whose concatenation is the prime eleven.",
+      "clause": "prime",
+      "conclusion": "Exactly the successful primality tests give row membership in the source.",
+      "definitions": "Nat.Prime is applied to the single natural number produced by the ordered operation.",
+      "dependencies": "Mathlib supplies Nat.Prime. The tests are on the numeral after appending.",
+      "hypotheses": "Neither block is assumed prime, and positivity of each index suffices to form the numeral.",
+      "nonvacuity": "The verified 71023 witnesses success with a composite right block.",
+      "quantifiers": "Primality is tested on the concatenation for each pair of positive exponents.",
+      "scope_and_credit": "Israel makes primality the membership rule and gives a concrete test at line nineteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Right exponent two is in scope, while four is excluded.",
+      "clause": "fixed",
+      "conclusion": "Each eligible fixed value must admit arbitrarily large choices of the left exponent k.",
+      "definitions": "The right exponent j specifies the decimal block held constant throughout the question.",
+      "dependencies": "The statement uses positive natural exponents and the row membership predicate.",
+      "hypotheses": "The positive right exponent must also avoid multiples of four. Membership still uses the same ordered pair.",
+      "nonvacuity": "The fixed exponent one gives a valid instance of the outer quantifier.",
+      "quantifiers": "The outer universal quantifier is over the right exponent j, before introducing a bound.",
+      "scope_and_credit": "Israel fixes the right exponent j in the selected clause on line eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Right exponent two is allowed and right exponent four is excluded.",
+      "clause": "allowed",
+      "conclusion": "The column claim applies to all admissible right exponents, including some even exponents.",
+      "definitions": "Four dividing j means j is a natural-number multiple of four.",
+      "dependencies": "The arithmetic filter follows from the last digit of the right block, as in the fixed necessary-condition theorem.",
+      "hypotheses": "The implication has both positivity and failure of divisibility as premises.",
+      "nonvacuity": "The example right exponent ten is allowed and has a prime entry in row three.",
+      "quantifiers": "The condition is on the universally quantified positive right exponent.",
+      "scope_and_credit": "The second clause on line eight explicitly excludes the multiples of four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict inequality at bound zero requires the chosen exponent to be at least one.",
+      "clause": "unbounded",
+      "conclusion": "For each fixed admissible exponent the witnesses give infinitely many distinct prime entries.",
+      "definitions": "A subset of positive natural numbers is infinite if and only if it is unbounded.",
+      "dependencies": "A bounded set of naturals is finite, and every finite natural set has an upper bound.",
+      "hypotheses": "The positive right exponent must also avoid multiples of four. A natural lower bound and strict inequality enforce positivity of the witness.",
+      "nonvacuity": "The prime eleven supplies a witness for bound zero when the fixed exponent is one.",
+      "quantifiers": "For every natural bound, the existential quantifier chooses a left exponent k above it.",
+      "scope_and_credit": "Infinitely many terms in the selected clause on line eight refers to choices of the left exponent k.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "55b2e58cf3f98b95139e55be461a0010a8101fa5cc60d43cf639bc055fc01b9c",
+  "repository": "lean4human/L4H-20261226-174508-5675-IsraelMersennePrimeColumns",
+  "reviewer_operation": "site-review-7qwT5OGMz49cmYZqXKZgF69YtDveA9C2fGXXU6Ji06g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Line five fixes the ordered decimal concatenation and prime membership. Line eight fixes the right exponent j, then asks for infinitely many values of the left exponent k. The positive right exponent must also avoid multiples of four. Strict inequality for all natural bounds exactly translates infinitude and ensures every witness exponent is positive.",
+  "source_digest": "1a3f0771acb3549995f13690dae720f706e4ceea6cd149a4b049d3e717612864",
+  "target_id": "proposition"
+}
