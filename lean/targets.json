@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261226-174508-5675-IsraelMersennePrimeColumns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3fc3a0279365e8ef4d466d424aabc4826e4f505cd239c1631831166aef487754",
+      "source": {
+        "revision": "4fb4daf1a52e4b3ce5a4b768078e2dfad744eb9f",
+        "path": "README.md",
+        "sha256": "1a3f0771acb3549995f13690dae720f706e4ceea6cd149a4b049d3e717612864",
+        "authors": [
+          "Robert Israel"
+        ],
+        "locator": "Robert Israel, OEIS A378288, revision twenty-four, lines five through eight, second clause of the conjecture on line eight, infinitely many rows containing a given value.",
+        "prior_credit": "In November 2024 Robert Israel conjectured in OEIS A378288 that each positive exponent not divisible by four occurs in infinitely many rows."
+      },
+      "reading": {
+        "en": {
+          "statement": "For $t\\ge1$ let $M_t=2^t-1$ and let $d_t$ count its decimal digits. For positive integers $k,j$ put $C(k,j)=M_k\\,10^{d_j}+M_j$. Neither $M_k$ nor $M_j$ needs to be prime.\n\nFor every fixed positive integer $j$ with $4\\nmid j$, are there infinitely many positive integers $k$ for which $C(k,j)$ is prime?",
+          "title": "Prime concatenations with a fixed right Mersenne number",
+          "value": "A right exponent divisible by four forces the last digit to be five. The question asks whether every other positive right exponent permits arbitrarily large left exponents, including when the right exponent is even."
+        },
+        "zh": {
+          "statement": "对正整数 $t$，记 $M_t=2^t-1$，用 $d_t$ 表示 $M_t$ 的十进制位数。对正整数 $k,j$，令 $C(k,j)=M_k\\,10^{d_j}+M_j$。这里不要求 $M_k$ 或 $M_j$ 本身是素数。\n\n对每个固定的正整数 $j$，若 $4\\nmid j$，是否都有无穷多个正整数 $k$ 使得 $C(k,j)$ 为素数？",
+          "title": "固定右侧梅森数的素数拼接",
+          "value": "右侧指数是四的倍数时，拼接结果以五结尾。其余每个正指数，包括除以四余二的指数，是否都能搭配任意大的左侧指数拼出素数？"
+        }
+      }
+    }
+  }
 }
